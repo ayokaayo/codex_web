@@ -57,7 +57,7 @@ export function Header() {
                         </li>
                         <li>
                             <a
-                                href="https://play.google.com/apps/testing/com.codextarot.app"
+                                href="https://play.google.com/store/apps/details?id=com.codextarot.app"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="block font-cinzel text-gold hover:text-gold-bright transition-colors"

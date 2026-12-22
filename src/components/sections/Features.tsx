@@ -2,18 +2,18 @@ import { motion } from 'framer-motion';
 
 const features = [
     {
-        title: "Daily Guidance",
-        description: "Start each day with a card drawn specifically for you, providing consistent wisdom and direction.",
+        title: "Card of the Day",
+        description: "A single card and a short reflection for the day ahead. Every day with Pro, and on the 1st of the month for free.",
         icon: "✨"
     },
     {
-        title: "AI Interpretation",
-        description: "Advanced AI analyzes your spread in deep context, going far beyond generic book definitions.",
+        title: "Readings Written by AI",
+        description: "Ask a question and draw one, three or five cards. AI writes the reading from our Tarot de Marseille card texts, looking at each card and how they relate.",
         icon: "🔮"
     },
     {
-        title: "Personal Journal",
-        description: "Track your spiritual journey with a beautiful, searchable history of all your readings.",
+        title: "Study Mode",
+        description: "Choose the cards yourself, for example from a spread on your own table, and read them together. Included with Pro.",
         icon: "📜"
     }
 ];
@@ -44,7 +44,7 @@ const itemVariants = {
 
 export function Features() {
     return (
-        <section className="relative py-32 px-4">
+        <section id="features" className="relative py-32 px-4">
             <div className="max-w-6xl mx-auto">
                 {/* Section Title */}
                 <motion.h2

@@ -165,8 +165,12 @@ export function LegalLayout({ children, title, subtitle }: LegalLayoutProps) {
                 Privacy Policy
               </Link>
               <span className="text-text-muted">•</span>
+              <Link to="/terms" className="text-text-secondary hover:text-gold transition-colors">
+                Terms of Service
+              </Link>
+              <span className="text-text-muted">•</span>
               <Link to="/delete-account" className="text-text-secondary hover:text-gold transition-colors">
-                Delete Account
+                Delete Your Data
               </Link>
               <span className="text-text-muted">•</span>
               <Link to="/" className="text-text-secondary hover:text-gold transition-colors">
