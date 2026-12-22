@@ -16,6 +16,9 @@ export function Footer() {
                     <p className="font-garamond text-text-muted text-xs">
                         © {new Date().getFullYear()} Codex Tarot. All rights reserved.
                     </p>
+                    <p className="font-garamond text-text-muted text-xs">
+                        Card illustrations: <a href="https://cbdtarot.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold transition-colors">CBD Tarot de Marseille by Dr. Yoav Ben-Dov, www.cbdtarot.com</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold transition-colors">CC BY-NC-SA 3.0</a>)
+                    </p>
                 </div>
             </div>
         </footer>
