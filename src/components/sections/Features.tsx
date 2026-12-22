@@ -1,22 +1,5 @@
 import { motion } from 'framer-motion';
-
-const features = [
-    {
-        title: "Card of the Day",
-        description: "A single card and a short reflection for the day ahead. Every day with Pro, and on the 1st of the month for free.",
-        icon: "✨"
-    },
-    {
-        title: "Readings Written by AI",
-        description: "Ask a question and draw one, three or five cards. AI writes the reading from our Tarot de Marseille card texts, looking at each card and how they relate.",
-        icon: "🔮"
-    },
-    {
-        title: "Study Mode",
-        description: "Choose the cards yourself, for example from a spread on your own table, and read them together. Included with Pro.",
-        icon: "📜"
-    }
-];
+import { useLanguage } from '../../i18n/useLanguage';
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -43,6 +26,8 @@ const itemVariants = {
 };
 
 export function Features() {
+    const { t } = useLanguage();
+
     return (
         <section id="features" className="relative py-32 px-4">
             <div className="max-w-6xl mx-auto">
@@ -54,7 +39,7 @@ export function Features() {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="font-cinzel text-3xl md:text-5xl text-center text-gold mb-20"
                 >
-                    DIVINE FEATURES
+                    {t.features.title}
                 </motion.h2>
 
                 <motion.div
@@ -64,7 +49,7 @@ export function Features() {
                     viewport={{ once: true, margin: "-50px" }}
                     className="grid grid-cols-1 md:grid-cols-3 gap-10"
                 >
-                    {features.map((feature, index) => (
+                    {t.features.items.map((feature, index) => (
                         <motion.div
                             key={index}
                             variants={itemVariants}

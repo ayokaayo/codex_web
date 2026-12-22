@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../i18n/useLanguage';
+import { LanguageLink } from './LanguageLink';
 
 interface LegalLayoutProps {
   children: ReactNode;
@@ -76,6 +78,8 @@ function GoldDivider() {
 }
 
 export function LegalLayout({ children, title, subtitle }: LegalLayoutProps) {
+  const { t, localPath } = useLanguage();
+
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,7 +97,7 @@ export function LegalLayout({ children, title, subtitle }: LegalLayoutProps) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link to="/" className="flex items-center gap-3 group">
+            <Link to={localPath('/')} className="flex items-center gap-3 group">
               <img
                 src="/assets/brand/codex_logo_w.png"
                 alt="Codex Tarot"
@@ -108,13 +112,13 @@ export function LegalLayout({ children, title, subtitle }: LegalLayoutProps) {
             transition={{ duration: 0.6 }}
           >
             <Link 
-              to="/"
+              to={localPath('/')}
               className="font-garamond text-sm text-text-secondary hover:text-gold transition-colors flex items-center gap-2"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
-              Back to Home
+              {t.links.backToHome}
             </Link>
           </motion.div>
         </div>
@@ -161,24 +165,26 @@ export function LegalLayout({ children, title, subtitle }: LegalLayoutProps) {
             className="mt-12 text-center"
           >
             <div className="flex flex-wrap justify-center gap-6 text-sm font-garamond">
-              <Link to="/privacy" className="text-text-secondary hover:text-gold transition-colors">
-                Privacy Policy
+              <Link to={localPath('/privacy')} className="text-text-secondary hover:text-gold transition-colors">
+                {t.links.privacy}
               </Link>
               <span className="text-text-muted">•</span>
-              <Link to="/terms" className="text-text-secondary hover:text-gold transition-colors">
-                Terms of Service
+              <Link to={localPath('/terms')} className="text-text-secondary hover:text-gold transition-colors">
+                {t.links.terms}
               </Link>
               <span className="text-text-muted">•</span>
-              <Link to="/delete-account" className="text-text-secondary hover:text-gold transition-colors">
-                Delete Your Data
+              <Link to={localPath('/delete-account')} className="text-text-secondary hover:text-gold transition-colors">
+                {t.links.deleteData}
               </Link>
               <span className="text-text-muted">•</span>
-              <Link to="/" className="text-text-secondary hover:text-gold transition-colors">
-                Home
+              <Link to={localPath('/')} className="text-text-secondary hover:text-gold transition-colors">
+                {t.links.home}
               </Link>
+              <span className="text-text-muted">•</span>
+              <LanguageLink className="text-text-secondary hover:text-gold transition-colors" />
             </div>
             <p className="mt-6 font-garamond text-text-muted text-xs">
-              © {new Date().getFullYear()} Codex Tarot. All rights reserved.
+              © {new Date().getFullYear()} Codex Tarot. {t.rights}
             </p>
           </motion.div>
         </div>
