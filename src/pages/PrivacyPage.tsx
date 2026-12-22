@@ -22,10 +22,10 @@ export function PrivacyPage() {
         </p>
         <List>
           <ListItem>
-            <strong>Your question and cards:</strong> sent to our server and to our AI provider to write your reading. We don't save your question or the finished reading of a one, three or five card spread in our database.
+            <strong>Your question and cards:</strong> sent to our server and to our AI provider to write your reading. For one, three and five card readings, your question, the cards and the finished reading are saved in our database with your identifier.
           </ListItem>
           <ListItem>
-            <strong>Card of the Day:</strong> the date, the card, its short text and its reflection question are saved with your identifier.
+            <strong>Card of the Day:</strong> the card is sent to our server and to our AI provider to write its short text. The text is kept on your device. We record that it was made, but we don't save the text in our database.
           </ListItem>
           <ListItem>
             <strong>Usage:</strong> how many readings you have made, the type of spread, the time and the amount of AI text processed. This applies the free limits and tells us what readings cost.
@@ -52,7 +52,7 @@ export function PrivacyPage() {
 
       <Section title="AI Readings">
         <p>
-          Readings are written by artificial intelligence, not by a person. Your question and the cards drawn are sent to Anthropic, whose Claude models generate the text. We don't send Anthropic your identifier or your subscription details.
+          Readings are written by artificial intelligence, not by a person. Your question and the cards drawn are sent to Anthropic, whose Claude models generate the text.
         </p>
       </Section>
 

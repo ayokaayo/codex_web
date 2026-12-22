@@ -27,7 +27,7 @@ export function DeleteAccountPage() {
             Your Google Play order number, if you have subscribed. It starts with GPA and is in your receipt.
           </ListItem>
           <ListItem>
-            If you have not subscribed, the approximate date you installed the app, and the dates and cards of any Card of the Day you remember.
+            If you have not subscribed, the approximate date you installed the app, and the dates, spreads and cards of any readings you remember.
           </ListItem>
         </List>
         <p>
@@ -40,7 +40,7 @@ export function DeleteAccountPage() {
       <Section title="What We Delete">
         <List>
           <ListItem>
-            Card of the Day history
+            Your questions and readings
           </ListItem>
           <ListItem>
             Usage records linked to your identifier
