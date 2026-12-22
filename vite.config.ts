@@ -8,6 +8,8 @@ export default defineConfig({
     target: 'es2015',
     minify: 'esbuild',
     rollupOptions: {
+      // Same app, two HTML files: es.html has the Spanish title and tags (see vercel.json)
+      input: ['index.html', 'es.html'],
       output: {
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],

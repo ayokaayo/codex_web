@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/es", "destination": "/es.html" },
+    { "source": "/es/(.*)", "destination": "/es.html" },
     { "source": "/(.*)", "destination": "/" }
   ]
 }

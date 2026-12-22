@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../i18n/useLanguage';
 
 export function Hero() {
+    const { t, playUrl } = useLanguage();
+
     return (
         <section className="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-visible">
             {/* Card space - renders in 3D canvas at top of hero */}
@@ -15,7 +18,7 @@ export function Hero() {
                     transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
                     className="font-garamond text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-text-primary max-w-3xl leading-tight"
                 >
-                    Your Personal Guide to Clarity
+                    {t.hero.title}
                 </motion.h1>
 
                 {/* Supporting copy */}
@@ -25,7 +28,7 @@ export function Hero() {
                     transition={{ delay: 1.0, duration: 0.8 }}
                     className="font-garamond italic text-lg sm:text-xl md:text-2xl text-text-secondary tracking-wide mb-1"
                 >
-                    Ancient wisdom, modern insight
+                    {t.hero.subtitle}
                 </motion.p>
 
                 {/* CTA buttons */}
@@ -36,13 +39,13 @@ export function Hero() {
                     className="flex flex-col sm:flex-row gap-4 mt-2"
                 >
                     <a
-                        href="https://play.google.com/store/apps/details?id=com.codextarot.app"
+                        href={playUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group px-8 py-4 bg-gold text-void font-cinzel text-lg rounded-sm hover:bg-gold/90 transition-all cursor-pointer shadow-lg shadow-gold/20 hover:shadow-gold/40 hover:scale-105 min-w-[200px] inline-block text-center"
                     >
                         <span className="flex items-center justify-center gap-2">
-                            Get it on Google Play
+                            {t.hero.getApp}
                             <svg className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                             </svg>
@@ -52,7 +55,7 @@ export function Hero() {
                         href="#features"
                         className="px-8 py-4 bg-transparent border-2 border-gold/40 text-gold font-cinzel text-lg rounded-sm hover:bg-gold/10 hover:border-gold/60 transition-all cursor-pointer min-w-[200px] inline-block text-center"
                     >
-                        Learn More
+                        {t.hero.learnMore}
                     </a>
                 </motion.div>
 
@@ -65,7 +68,7 @@ export function Hero() {
                 >
                     <span>Android</span>
                     <div className="hidden sm:block w-px h-4 bg-text-muted/30" />
-                    <span className="text-gold font-cinzel font-bold text-sm tracking-wider">Free to start</span>
+                    <span className="text-gold font-cinzel font-bold text-sm tracking-wider">{t.hero.freeToStart}</span>
                 </motion.div>
             </div>
 
@@ -77,7 +80,7 @@ export function Hero() {
                 className="mt-8 md:absolute md:bottom-8 md:left-1/2 md:-translate-x-1/2"
             >
                 <div className="flex flex-col items-center gap-2 text-text-muted">
-                    <span className="font-garamond text-sm">Scroll to explore</span>
+                    <span className="font-garamond text-sm">{t.hero.scroll}</span>
                     <motion.div
                         animate={{ y: [0, 8, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
