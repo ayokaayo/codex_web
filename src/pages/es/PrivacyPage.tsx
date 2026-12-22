@@ -74,7 +74,10 @@ export function PrivacyPage() {
           </ListItem>
         </List>
         <p>
-          No vendemos tus datos. La app no contiene publicidad ni herramientas de analítica. Si añadimos analítica, actualizaremos antes esta política.
+          No vendemos tus datos. La app no contiene publicidad ni herramientas de analítica. Si añadimos analítica a la app, actualizaremos antes esta política.
+        </p>
+        <p>
+          Este sitio web cuenta las visitas sin cookies, por nuestro interés legítimo en saber cómo se usa. De cada visita vemos la página, el sitio del que vienes, tu ubicación aproximada y el tipo de navegador y dispositivo. Vemos totales, no quién eres. Las visitas repetidas se reconocen durante un máximo de 24 horas con un código calculado a partir de tu petición, que después se descarta.
         </p>
       </Section>
 
@@ -101,7 +104,7 @@ export function PrivacyPage() {
             <strong>Expo:</strong> entrega las notificaciones y las actualizaciones de la app. <TextLink href="https://expo.dev/privacy">Política de privacidad</TextLink>
           </ListItem>
           <ListItem>
-            <strong>Vercel:</strong> aloja este sitio web. <TextLink href="https://vercel.com/legal/privacy-policy">Política de privacidad</TextLink>
+            <strong>Vercel:</strong> aloja este sitio web y cuenta las visitas. <TextLink href="https://vercel.com/legal/privacy-policy">Política de privacidad</TextLink>
           </ListItem>
         </List>
         <p>
