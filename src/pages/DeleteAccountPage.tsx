@@ -40,7 +40,7 @@ export function DeleteAccountPage() {
       <Section title="What We Delete">
         <List>
           <ListItem>
-            Your questions and readings
+            Your questions and readings from the last 30 days, and the record of older ones. Their text is already deleted automatically after 30 days
           </ListItem>
           <ListItem>
             Usage records linked to your identifier
