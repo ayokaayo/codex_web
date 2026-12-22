@@ -11,7 +11,7 @@ export function Testimonials() {
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="font-cinzel text-3xl md:text-5xl text-gold mb-8"
                 >
-                    BE AMONG THE FIRST
+                    HELP SHAPE CODEX TAROT
                 </motion.h2>
 
                 <motion.div
@@ -22,10 +22,10 @@ export function Testimonials() {
                     className="bg-void/40 border border-white/5 p-10 md:p-14 rounded-sm"
                 >
                     <p className="font-garamond text-xl md:text-2xl text-text-primary mb-8 leading-relaxed">
-                        We're just launching and would love your honest feedback. Test the app, share your experience, and help shape Codex Tarot.
+                        Codex Tarot is made by an independent developer. Tell us what works, what doesn't, and what you would like to see next.
                     </p>
                     <a
-                        href="mailto:feedback@codextarot.app?subject=Codex%20Tarot%20Feedback"
+                        href="mailto:hi@codextarot.com?subject=Codex%20Tarot%20Feedback"
                         className="inline-flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-gold/40 text-gold font-cinzel text-lg rounded-sm hover:bg-gold/10 hover:border-gold/60 transition-all"
                     >
                         Share Your Experience

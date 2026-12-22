@@ -36,21 +36,24 @@ export function Hero() {
                     className="flex flex-col sm:flex-row gap-4 mt-2"
                 >
                     <a
-                        href="https://play.google.com/apps/testing/com.codextarot.app"
+                        href="https://play.google.com/store/apps/details?id=com.codextarot.app"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group px-8 py-4 bg-gold text-void font-cinzel text-lg rounded-sm hover:bg-gold/90 transition-all cursor-pointer shadow-lg shadow-gold/20 hover:shadow-gold/40 hover:scale-105 min-w-[200px] inline-block text-center"
                     >
                         <span className="flex items-center justify-center gap-2">
-                            Get Early Access
+                            Get it on Google Play
                             <svg className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                             </svg>
                         </span>
                     </a>
-                    <button className="px-8 py-4 bg-transparent border-2 border-gold/40 text-gold font-cinzel text-lg rounded-sm hover:bg-gold/10 hover:border-gold/60 transition-all cursor-pointer min-w-[200px]">
+                    <a
+                        href="#features"
+                        className="px-8 py-4 bg-transparent border-2 border-gold/40 text-gold font-cinzel text-lg rounded-sm hover:bg-gold/10 hover:border-gold/60 transition-all cursor-pointer min-w-[200px] inline-block text-center"
+                    >
                         Learn More
-                    </button>
+                    </a>
                 </motion.div>
 
                 {/* Social proof */}
@@ -60,8 +63,6 @@ export function Hero() {
                     transition={{ delay: 1.4, duration: 0.8 }}
                     className="flex flex-wrap items-center justify-center gap-4 md:gap-6 mt-2 text-text-primary font-garamond text-sm md:text-base"
                 >
-                    <span className="text-gold font-cinzel font-bold text-sm tracking-wider">Early Access</span>
-                    <div className="hidden sm:block w-px h-4 bg-text-muted/30" />
                     <span>Android</span>
                     <div className="hidden sm:block w-px h-4 bg-text-muted/30" />
                     <span className="text-gold font-cinzel font-bold text-sm tracking-wider">Free to start</span>
