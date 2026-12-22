@@ -22,7 +22,7 @@ export function PrivacyPage() {
         </p>
         <List>
           <ListItem>
-            <strong>Your question and cards:</strong> sent to our server and to our AI provider to write your reading. For one, three and five card readings, your question, the cards and the finished reading are saved in our database with your identifier.
+            <strong>Your question and cards:</strong> sent to our server and to our AI provider to write your reading. For one, three and five card readings, your question, the cards and the finished reading are saved in our database with your identifier for 30 days.
           </ListItem>
           <ListItem>
             <strong>Card of the Day:</strong> the card is sent to our server and to our AI provider to write its short text. The text is kept on your device. We record that it was made, but we don't save the text in our database.
@@ -113,7 +113,7 @@ export function PrivacyPage() {
 
       <Section title="How Long We Keep It">
         <p>
-          Data on our server is kept until you ask us to delete it. We don't currently delete it automatically. Settings and your latest Card of the Day are also stored on your device, and are removed when you clear the app's data or uninstall it.
+          Your questions and finished readings are deleted from our database automatically after 30 days. We keep a record that the reading was made, with its date, spread and cards, but without your question or the text. That record and the other data on our server are kept until you ask us to delete them. Settings and your latest Card of the Day are also stored on your device, and are removed when you clear the app's data or uninstall it.
         </p>
       </Section>
 

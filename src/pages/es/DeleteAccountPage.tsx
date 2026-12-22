@@ -40,7 +40,7 @@ export function DeleteAccountPage() {
       <Section title="Qué eliminamos">
         <List>
           <ListItem>
-            Tus preguntas y lecturas
+            Tus preguntas y lecturas de los últimos 30 días, y el registro de las anteriores. Su texto ya se elimina automáticamente a los 30 días
           </ListItem>
           <ListItem>
             Los registros de uso vinculados a tu identificador

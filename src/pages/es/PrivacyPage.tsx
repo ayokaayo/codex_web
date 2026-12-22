@@ -22,7 +22,7 @@ export function PrivacyPage() {
         </p>
         <List>
           <ListItem>
-            <strong>Tu pregunta y tus cartas:</strong> se envían a nuestro servidor y a nuestro proveedor de IA para escribir la lectura. En las lecturas de una, tres y cinco cartas, tu pregunta, las cartas y la lectura terminada se guardan en nuestra base de datos junto a tu identificador.
+            <strong>Tu pregunta y tus cartas:</strong> se envían a nuestro servidor y a nuestro proveedor de IA para escribir la lectura. En las lecturas de una, tres y cinco cartas, tu pregunta, las cartas y la lectura terminada se guardan en nuestra base de datos junto a tu identificador durante 30 días.
           </ListItem>
           <ListItem>
             <strong>Carta del día:</strong> la carta se envía a nuestro servidor y a nuestro proveedor de IA para escribir su texto breve. El texto se guarda en tu dispositivo. Registramos que se ha generado, pero no guardamos el texto en nuestra base de datos.
@@ -113,7 +113,7 @@ export function PrivacyPage() {
 
       <Section title="Cuánto tiempo los conservamos">
         <p>
-          Los datos de nuestro servidor se conservan hasta que nos pidas que los eliminemos. Por ahora no los eliminamos de forma automática. Los ajustes y tu última carta del día se guardan también en tu dispositivo, y se borran cuando borras los datos de la app o la desinstalas.
+          Tus preguntas y las lecturas terminadas se eliminan automáticamente de nuestra base de datos a los 30 días. Conservamos un registro de que la lectura se hizo, con su fecha, tirada y cartas, pero sin tu pregunta ni el texto. Ese registro y los demás datos de nuestro servidor se conservan hasta que nos pidas que los eliminemos. Los ajustes y tu última carta del día se guardan también en tu dispositivo, y se borran cuando borras los datos de la app o la desinstalas.
         </p>
       </Section>
 
