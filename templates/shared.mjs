@@ -13,9 +13,20 @@ export const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repla
 export const homeLink = (t, hash = '') => `${t.home}${hash}`
 
 /** Everything in <head>. `paths` maps each language to this page's address in it. */
-export function head({ t, title, description, paths, css, version, extra = '', index = true }) {
+export function head({
+  t,
+  title,
+  description,
+  paths,
+  css,
+  version,
+  extra = '',
+  index = true,
+  shareTitle = title,
+  image = `/og-${t.lang}.jpg`,
+  imageAlt = t.meta.shareAlt,
+}) {
   const url = SITE + (paths[t.lang] === '/' ? '/' : paths[t.lang])
-  const image = `${SITE}/og-${t.lang}.jpg`
   const alternates = [...LANGUAGES.map((l) => [l.code, paths[l.code]]), ['x-default', paths.en]]
   const locales = { en: 'en_GB', es: 'es_ES' }
   return `<meta charset="utf-8">
@@ -33,12 +44,12 @@ ${alternates.map(([code, path]) => `<link rel="alternate" hreflang="${code}" hre
 ${LANGUAGES.filter((l) => l.code !== t.lang)
   .map((l) => `<meta property="og:locale:alternate" content="${locales[l.code]}">`)
   .join('\n')}
-<meta property="og:title" content="${esc(extra ? t.meta.shareTitle : title)}">
+<meta property="og:title" content="${esc(shareTitle)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${image}">
+<meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(t.meta.shareAlt)}">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">`
     : '<meta name="robots" content="noindex">'
 }
@@ -49,7 +60,10 @@ ${LANGUAGES.filter((l) => l.code !== t.lang)
 <link rel="preload" as="font" type="font/woff2" href="/fonts/im-fell-double-pica-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/proza-libre-latin-400-normal.woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=${version}">
-<link rel="stylesheet" href="/css/${css}?v=${version}">
+${[css]
+  .flat()
+  .map((file) => `<link rel="stylesheet" href="/css/${file}?v=${version}">`)
+  .join('\n')}
 <script src="/js/language.js?v=${version}"></script>
 ${extra}`
 }
@@ -69,7 +83,7 @@ export const footerInner = (t, paths) => {
   return `<div class="foot-in">
     <p class="fell again">${f.line}</p>
     <div class="cols">
-      <nav aria-label="${f.label}"><h2>${f.explore}</h2><a href="${homeLink(t, '#reading')}">${f.samples}</a><a href="${homeLink(t, '#wheel-of-cards')}">${t.nav.cards}</a><a href="${homeLink(t, '#questions')}">${t.nav.questions}</a><a href="${homeLink(t, '#pricing')}">${t.nav.pricing}</a></nav>
+      <nav aria-label="${f.label}"><h2>${f.explore}</h2><a href="${homeLink(t, '#reading')}">${f.samples}</a><a href="${f.guidesPath}">${f.guides}</a><a href="${homeLink(t, '#wheel-of-cards')}">${t.nav.cards}</a><a href="${homeLink(t, '#questions')}">${t.nav.questions}</a><a href="${homeLink(t, '#pricing')}">${t.nav.pricing}</a></nav>
       <div><h2>${f.privacyTitle}</h2><a href="${t.legal.privacy.path}">${f.privacy}</a><a href="${t.legal['delete-account'].path}">${f.deleteData}</a><a href="${t.legal.terms.path}">${f.terms}</a></div>
       <div><h2>${f.hello}</h2><a href="mailto:${EMAIL}">${EMAIL}</a><a href="${STORE}">Google Play</a></div>
       <div><h2>${f.languages}</h2>${languageLinks(t, paths)}</div>

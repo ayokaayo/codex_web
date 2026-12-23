@@ -71,7 +71,7 @@ ${loaderHead}`
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
-${head({ t, title: t.meta.title, description: t.meta.description, paths, css: 'home.css', version, extra })}
+${head({ t, title: t.meta.title, description: t.meta.description, paths, css: 'home.css', version, extra, shareTitle: t.meta.shareTitle })}
 </head>
 <body>
 ${loader(t.ui.loading)}
