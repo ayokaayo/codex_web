@@ -49,6 +49,13 @@ const tiles = (g, ids) =>
     )
     .join('')}</ul>`
 
+/** The three cards that follow in the deck, without the ones the page already links to. */
+const nextCards = (id, beside) => {
+  const ids = guides.map((x) => x.id)
+  const at = ids.indexOf(id)
+  return [...ids.slice(at + 1), ...ids.slice(0, at)].filter((x) => !beside.includes(x)).slice(0, 3)
+}
+
 /** @param t the site's texts @param g the guides' texts in the same language */
 export function guidePage(t, g, { id, looks, beside }, paths, version) {
   const c = g.texts[id]
@@ -131,10 +138,7 @@ ${script([
 </div>
 </article>
 <nav class="more" aria-labelledby="more"><div><h2 id="more">${g.ui.more}</h2><p><a href="${g.ui.path}">${g.ui.all}</a></p></div>
-${tiles(
-  g,
-  guides.map((x) => x.id).filter((x) => x !== id),
-)}</nav>`,
+${tiles(g, nextCards(id, beside))}</nav>`,
   )
 }
 
