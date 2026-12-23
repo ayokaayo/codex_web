@@ -1312,8 +1312,6 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
       OPEN = 1350,
       from = home ? 640 : 0
     hours.animate({ opacity: [1, 0] }, { duration: 500, fill: 'forwards' })
-    loader.classList.add('opens')
-    loader.style.setProperty('--r', -edge + 'px')
     return new Promise((done) => {
       let start
       const step = (t) => {
@@ -1330,7 +1328,9 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
         halo.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(0.85)`
         loader.style.setProperty('--x', cx.toFixed(1) + 'px')
         loader.style.setProperty('--y', cy.toFixed(1) + 'px')
-        loader.style.setProperty('--r', (-edge + wide * o * o * (1.6 - 0.6 * o)).toFixed(1) + 'px')
+        // Safari shows the whole page while the hole has no size, so it starts at two pixels and only when it opens
+        if (o > 0) loader.classList.add('opens')
+        loader.style.setProperty('--r', (2 - edge + wide * o * o * (1.6 - 0.6 * o)).toFixed(1) + 'px')
         if (o > 0.25) up()
         if (o < 1) requestAnimationFrame(step)
         else done()
