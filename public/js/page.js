@@ -1262,6 +1262,7 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     const up = () => heroMan.classList.add('up')
     if (quick || calm) {
       up()
+      if (quick) $('.loader-in', loader).remove() // nobody needs the lantern this time
       return loader.animate({ opacity: [1, 0] }, { duration: quick ? 350 : 700, fill: 'forwards' }).finished
     }
     // the lantern goes to the Hermit's hand, and the light opens from there

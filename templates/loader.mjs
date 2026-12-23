@@ -27,7 +27,7 @@ export const loaderHead = `<style>.loader{display:none}
 .wait .loader{--x:50vw;--y:50svh;display:block;position:fixed;inset:0;z-index:50;background:#050813;animation:loader-gives-up 0s 15s forwards}
 .wait .loader.opens{-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 24vmax));mask-image:radial-gradient(circle at var(--x) var(--y),transparent var(--r),#000 calc(var(--r) + 24vmax))}
 @keyframes loader-gives-up{to{visibility:hidden}}
-.loader-in{animation:loader-in .7s .2s both}@keyframes loader-in{from{opacity:0}}
+.loader-in{animation:loader-in .7s .45s both}@keyframes loader-in{from{opacity:0}}
 .loader-in>*{position:absolute;left:0;top:0;transform-origin:0 0}
 .loader .lamp{height:clamp(112px,17svh,160px);width:auto;overflow:visible;aspect-ratio:${LANTERN[2]}/${LANTERN[3]};transform:translate(50vw,50svh) translate(-50%,-56%)}
 .loader .lit{opacity:0}
