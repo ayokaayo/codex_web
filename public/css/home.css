@@ -344,18 +344,27 @@ button {
   background-image: url(/a/h1_n.webp);
 }
 .h1 b + b {
+  background-image: none;
+}
+.day .h1 b + b {
   background-image: url(/a/h1_d.webp);
 }
 .h2 b {
   background-image: url(/a/h2_n.webp);
 }
 .h2 b + b {
+  background-image: none;
+}
+.day .h2 b + b {
   background-image: url(/a/h2_d.webp);
 }
 .h3 b {
   background-image: url(/a/h3_n.webp);
 }
 .h3 b + b {
+  background-image: none;
+}
+.day .h3 b + b {
   background-image: url(/a/h3_d.webp);
 }
 .fog {
@@ -625,6 +634,14 @@ h1 span {
   height: 100%;
   -webkit-mask-image: linear-gradient(#000 66%, transparent 90%);
   mask-image: linear-gradient(#000 66%, transparent 90%);
+}
+/* the lantern reaches the very edge of its picture: this finishes the ink outside it */
+.edge-of-lamp {
+  position: absolute;
+  left: calc(-12% / 16.8);
+  top: calc(330% / 30.75);
+  width: calc(40% / 16.8);
+  fill: var(--ink);
 }
 .arm {
   position: absolute;

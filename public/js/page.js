@@ -19,8 +19,9 @@
     e.innerHTML = html
     return e
   }
+  // the still picture is the film's background, not its poster: Safari hides a poster before the first frame has come
   const film = (src) =>
-    `<video muted loop playsinline preload="none" poster="/a/${src}.webp" aria-hidden="true"><source src="/a/${src}.mp4" type="video/mp4"></video>`
+    `<video muted loop playsinline preload="none" data-still="/a/${src}.webp" aria-hidden="true"><source src="/a/${src}.mp4" type="video/mp4"></video>`
 
   /* ---------- the great wheel behind the sky ---------- */
   {
@@ -106,7 +107,23 @@
     const i = new Image()
     i.fetchPriority = priority
     i.src = src
-    return i.decode().catch(() => {})
+    return i
+      .decode()
+      .then(() => ready.add(i.src))
+      .catch(() => {})
+  }
+  const full = (src) => new URL(src, document.baseURI).href
+  const ready = new Set()
+  let screenDone = false // until the first screen has arrived, nothing else is asked for
+  function dress(v) {
+    const src = full(v.dataset.still),
+      put = () => (v.style.background = `url(${src}) 0 0/100% 100%`)
+    if (ready.has(src)) return put()
+    v.classList.add('late')
+    fetched(src).then(() => {
+      put()
+      v.classList.add('came')
+    })
   }
 
   /* ---------- pen and ink: every outline is drawn to size, so it is sharp on any screen ---------- */
@@ -389,9 +406,9 @@
     $('#table').innerHTML =
       `<article class="scene" id="cards" style="--n:${d.cards.length}"><div class="pinned"><div class="cardbox"><div class="orb cardmoon" aria-hidden="true"><i></i><img class="r" src="/a/moon_rays.webp" alt=""><img class="d" src="/a/moon_disc.webp" alt=""></div>
 ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bits(c.src)}</div>`).join('')}
-<div class="flip"><div class="turn"><div class="face"><div class="paper">${d.cards.map((c, i) => `<div class="zoom" data-c="${i}">${film(c.src)}</div>`).join('')}</div>${cardInk(0)}<div class="light"></div></div><div class="face back" aria-hidden="true"><div class="paper"><img src="/a/back.webp" alt=""></div>${cardInk(8)}</div></div></div></div>
+<div class="flip"><div class="turn"><div class="face"><div class="paper">${d.cards.map((c, i) => `<div class="zoom" data-c="${i}">${film(c.src)}</div>`).join('')}</div>${cardInk(0)}<div class="light"></div></div><div class="face back" aria-hidden="true"><div class="paper"><img src="/a/back.webp" alt="" loading="lazy"></div>${cardInk(8)}</div></div></div></div>
 <div class="side"><div class="steps">${d.cards.map((c, i) => `<div class="step" data-c="${i}" data-s="0"><p class="pos"><b>${c.name}</b>, ${c.pos[0].toLowerCase() + c.pos.slice(1)}</p><h3>${c.see}</h3></div>${c.notes.map((n, j) => `<div class="step" data-c="${i}" data-s="${j + 1}"><h3 class="look">${n.look}</h3><p class="sayit">${n.say}</p></div>`).join('')}`).join('')}</div>
-<div class="rings">${d.cards.map((c, i) => `<div class="eyes" data-c="${i}">${c.notes.map((n, j) => `<button type="button" data-step="${j + 1}" aria-label="${n.look}" aria-pressed="false"><img src="/a/eye_${c.src}_${j}.webp" alt="">${ringInk(i * 3 + j)}</button>`).join('')}</div>`).join('')}</div></div>
+<div class="rings">${d.cards.map((c, i) => `<div class="eyes" data-c="${i}">${c.notes.map((n, j) => `<button type="button" data-step="${j + 1}" aria-label="${n.look}" aria-pressed="false"><img src="/a/eye_${c.src}_${j}.webp" alt="" loading="lazy">${ringInk(i * 3 + j)}</button>`).join('')}</div>`).join('')}</div></div>
 <nav class="deck" aria-label="${T.yourCards}">${d.cards.map((c, i) => `<button type="button" class="seg" data-card="${i}"><span>${c.name}</span><i>${'<u><b></b></u>'.repeat(4)}</i></button>`).join('')}${many ? `<button type="button" class="seg on-to" data-card="${d.cards.length}"><span>${T.allThree}</span><i><u></u></i></button>` : ''}</nav></div></article>`
     together.innerHTML = `<div class="spread">${d.cards.map((c, i) => `<div><div class="paper">${film(c.src)}</div>${cardInk(i + 4)}</div>`).join('')}</div>
 <div class="scroll panel"><div class="leaf"><dl>${d.rows.map((r) => `<div><dt>${r.t}</dt><dd>${r.d}</dd></div>`).join('')}</dl></div></div>
@@ -419,7 +436,10 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     tidy()
     mine()
     wheelAt(calm && !wheelT ? 1 : clamp(wheelT / WHEEL_TIME))
-    $$('video').forEach((v) => plays.observe(v))
+    $$('video').forEach((v) => {
+      plays.observe(v)
+      if (screenDone) dress(v)
+    })
     measure()
     candles = $$('.candles .candle')
     last = -1
@@ -1122,10 +1142,11 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     tick.t = t
     const to = scrollY,
       d = to - y
-    y = calm || Math.abs(d) > vh * 2.5 ? to : y + d * 0.14
+    const near = (tau) => 1 - Math.exp(-dt / tau) // the same pace on every screen
+    y = calm || Math.abs(d) > vh * 2.5 ? to : y + d * near(110)
     if (Math.abs(to - y) < 0.3) y = to
-    px += (mx - px) * 0.05
-    py += (my - py) * 0.05
+    px += (mx - px) * near(325)
+    py += (my - py) * near(325)
     const key = y + to * 7 + px * 1000 + py * 1000
     if (Math.abs(key - last) > 0.05) {
       last = key
@@ -1195,14 +1216,14 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
 
   /* ---------- the lantern in the dark, while the page arrives ---------- */
   const loader = $('#loader'),
-    SOON = 4500, // milliseconds since the visit began: after this, the first screen is enough
-    LATEST = 7500 // after this, open with whatever has come
+    SOON = 6000, // milliseconds since the visit began: after this, the first screen is enough
+    LATEST = 9000 // after this, open with whatever has come
   const pause = (ms) => new Promise((r) => setTimeout(r, ms))
   const pictures = (within) => {
     const found = new Set()
     for (const e of within.flatMap((w) => [w, ...$$('*', w)])) {
       if (e.tagName === 'IMG') found.add(e.src)
-      else if (e.poster) found.add(e.poster)
+      else if (e.dataset.still) found.add(full(e.dataset.still))
       else for (const m of getComputedStyle(e).backgroundImage.matchAll(/url\("?([^")]+)/g)) found.add(m[1])
     }
     return [...found]
@@ -1212,29 +1233,37 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     let have = 0,
       all = 1,
       shown = 0,
+      seen = began,
       over = false
     const count = (p) => p.then(() => have++)
-    const byDay = pictures([sun, ...shafts]), // not seen before the last card
-      first = pictures([$('.stage'), $('.hero'), grain]).filter((s) => !byDay.includes(s)),
+    const byDay = [...pictures([sun, ...shafts]), ...['/a/h1_d.webp', '/a/h2_d.webp', '/a/h3_d.webp'].map(full)], // not seen before the last card
+      first = pictures([$('.stage'), $('.hero'), grain, $('.scroll')]).filter((s) => !byDay.includes(s)),
       rest = [...byDay, ...pictures([$('main')])].filter((s) => !first.includes(s))
     all = first.length + rest.length + 1
     const screen = Promise.all([
         count(document.fonts.ready),
         ...first.map((s) => count(fetched(s, 'high'))),
       ]),
-      whole = Promise.all([screen, ...rest.map((s) => count(fetched(s, 'low')))])
+      whole = screen.then(() => {
+        screenDone = true
+        root.classList.add('day') // the day's hills, in the style sheet
+        const coming = rest.map((s) => count(fetched(s, 'low')))
+        $$('video').forEach(dress)
+        return Promise.all(coming)
+      })
     const rays = $$('.hours path', loader),
       lit = $('.lit', loader),
       halo = $('.halo', loader)
     const glow = () => {
-      if (over) return
-      shown += (have / all - shown) * 0.16
+      const now = performance.now()
+      shown = over ? 1 : shown + (have / all - shown) * (1 - Math.exp((seen - now) / 95)) // the same pace on every screen
+      seen = now
       rays.forEach((r, i) => r.classList.toggle('on', i < Math.round(shown * 22)))
       lit.style.opacity = 0.12 + shown * 0.88
       halo.style.opacity = 0.15 + shown * 0.75
       halo.style.transform = `translate(50vw,50svh) scale(${(0.25 + shown * 0.6).toFixed(3)})`
       loader.setAttribute('aria-valuenow', Math.round(shown * 100))
-      requestAnimationFrame(glow)
+      if (!over) requestAnimationFrame(glow)
     }
     glow()
     const hold = (e) => e.preventDefault() // the page underneath stays where it is
@@ -1243,7 +1272,7 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     have = all // the lantern is at its brightest when it leaves
     // what is still on its way comes in softly, not all at once
     $$('main img, .stage img').forEach((i) => {
-      if (i.complete || i.loading === 'lazy') return
+      if (i.complete && i.naturalWidth) return
       i.classList.add('late')
       for (const k of ['load', 'error']) i.addEventListener(k, () => i.classList.add('came'), { once: true })
     })
@@ -1255,8 +1284,10 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     await open(quick)
     loader.remove()
     root.classList.remove('wait')
-    $$('[data-live]').forEach((i) => lives.observe(i)) // the moving figures are heavy: still ones stand in until now
-    whole.then(ahead)
+    await whole
+    if (performance.now() > 20000 || navigator.connection?.saveData) return // a slow connection keeps the still figures
+    await ahead()
+    $$('[data-live]').forEach((i) => lives.observe(i)) // the moving figures are heavy, so they come last
   }
   function open(quick) {
     const up = () => heroMan.classList.add('up')
@@ -1309,7 +1340,6 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
   }
   // then, quietly, everything further down and the other questions, so nothing is missing later either
   async function ahead() {
-    if (navigator.connection?.saveData) return
     const cards = READINGS.flatMap((r) => r.cards).flatMap((c) => [
       `/a/${c.src}.webp`,
       ...c.notes.map((_, j) => `/a/eye_${c.src}_${j}.webp`),
