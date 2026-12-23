@@ -79,9 +79,9 @@ ${loader(t.ui.loading)}
   <i class="sky s1"></i><i class="sky s2"></i><i class="sky s3"></i><i class="sky s4"></i><i class="sky s5"></i>
   <svg class="wheel" viewBox="-500 -500 1000 1000" id="wheel"></svg>
   <div class="stars" id="stars"></div>
-  <img class="shafts a" src="/a/rays.webp" alt=""><img class="shafts b" src="/a/rays.webp" alt="">
+  <img class="shafts a" src="/a/rays.webp" alt="" fetchpriority="low"><img class="shafts b" src="/a/rays.webp" alt="" fetchpriority="low">
   <div class="orb moon"><i></i><img class="r" src="/a/moon_rays.webp" alt=""><img class="d" src="/a/moon_disc.webp" alt=""><img class="d k" src="/a/moon_shut.webp" alt=""></div>
-  <div class="orb sun"><i></i><img class="r" src="/a/sun_rays.webp" alt=""><img class="d" src="/a/sun_disc.webp" alt=""><img class="d k" src="/a/sun_blink.webp" alt=""></div>
+  <div class="orb sun"><i></i><img class="r" src="/a/sun_rays.webp" alt="" fetchpriority="low"><img class="d" src="/a/sun_disc.webp" alt=""><img class="d k" src="/a/sun_blink.webp" alt=""></div>
   <div class="hill h1"><b></b><b></b></div>
   <div class="fog f1"></div>
   <div class="hill h2"><div class="walker"><i></i><img src="/a/hermit_night_still.webp" alt=""></div><b></b><b></b></div>
@@ -101,7 +101,7 @@ ${loader(t.ui.loading)}
       <a class="btn small" href="${STORE}">${t.nav.getApp}</a>
     </div>
   </header>
-  <div class="hermit"><i class="glow"></i><img class="body" src="/a/hermit_night_still.webp" data-live="/a/hermit_night.webp" fetchpriority="high" alt="${esc(t.hero.hermitAlt)}"><div class="arm"><img class="lift" src="/a/arm_night_360.webp" alt=""></div></div>
+  <div class="hermit"><i class="glow"></i><svg class="edge-of-lamp" viewBox="-12 330 40 380" aria-hidden="true"><path d="M22 344C5 354-4 366-7 378-8 388-7 396-1 402-4 440-1 500-3 560-2 610-4 660-2 692L22 700Z"/></svg><img class="body" src="/a/hermit_night_still.webp" data-live="/a/hermit_night.webp" fetchpriority="high" alt="${esc(t.hero.hermitAlt)}"><div class="arm"><img class="lift" src="/a/arm_night_360.webp" alt=""></div></div>
   <div class="words">
     <h1>${t.hero.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
     <p>${t.hero.intro}</p>
@@ -130,8 +130,8 @@ ${loader(t.ui.loading)}
 <section class="close">
   <div class="words"><h2>${t.closing.title}</h2><a class="btn" href="${STORE}">${t.closing.button}</a><p>${t.closing.note}</p></div>
   <div class="sevens" aria-hidden="true"><img src="/a/star_y.webp" alt="" style="left:3%;top:7%;width:3.4vmax;animation-delay:-0.33s"><img src="/a/star_b.webp" alt="" style="left:5%;top:33%;width:2.6vmax;animation-delay:-0.55s"><img src="/a/star_b.webp" alt="" style="left:43%;top:8%;width:3vmax;animation-delay:-4.77s"><img src="/a/star_y.webp" alt="" style="left:47%;top:62%;width:2.6vmax;animation-delay:-5.0s"><img src="/a/star_y.webp" alt="" style="left:66%;top:11%;width:2.8vmax;animation-delay:-7.33s"><img src="/a/star_b.webp" alt="" style="left:91%;top:8%;width:3.2vmax;animation-delay:-10.11s"><img src="/a/star_y.webp" alt="" style="left:87%;top:66%;width:2.6vmax;animation-delay:-9.66s"></div>
-  <div class="great" aria-hidden="true"><i></i><img class="g" src="/a/star_big.webp" alt=""></div>
-  <img class="folk" src="/a/folk_still.webp" data-live="/a/folk.webp" alt="${esc(t.closing.folkAlt)}">
+  <div class="great" aria-hidden="true"><i></i><img class="g" src="/a/star_big.webp" alt="" loading="lazy"></div>
+  <img class="folk" loading="lazy" src="/a/folk_still.webp" data-live="/a/folk.webp" alt="${esc(t.closing.folkAlt)}">
 </section>
 </main>
 <footer>
