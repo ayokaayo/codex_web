@@ -1,73 +1,30 @@
-# React + TypeScript + Vite
+# codextarot.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website for the Codex Tarot app, in English and Spanish. Plain HTML, CSS and JavaScript, with no framework.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm install
+npm run dev     # builds to dist/ and serves it on http://localhost:4173
+npm run build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Where things are
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `content/en.mjs`, `content/es.mjs`: every word on the site, page titles and descriptions included. The build fails if one language misses a text.
+- `content/legal/`: the privacy, terms and delete-account pages.
+- `content/cards.mjs`: which cards and which details each sample reading shows.
+- `templates/`: the HTML of each page, and the tags that search engines and social networks read.
+- `public/js/page.js`: draws and moves the homepage. `public/js/language.js`: opens it in the visitor's language.
+- `scripts/build.mjs`: writes one HTML file for each page and language, plus `sitemap.xml`, `robots.txt` and `404.html`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Rules to keep
+
+- The sample readings are written in advance. The site never calls the app's server or an AI.
+- The app links to `/privacy` and `/terms`, and to their `/es` versions. Don't move them.
+- No cookies. The language choice is kept in the browser's local storage, and Vercel Web Analytics counts visits without cookies.
+- The card pictures come from the CBD Tarot de Marseille by Yoav Ben-Dov. Keep the credit and the link in the footer.
+
+## Adding a language
+
+Copy `content/en.mjs` and the files in `content/legal/`, then add the language to `templates/shared.mjs`, `templates/home.mjs`, `scripts/build.mjs` and `public/js/language.js`. It also needs a sharing picture, `public/og-<language>.jpg`.
