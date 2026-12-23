@@ -49,6 +49,7 @@ export const ui = {
   wheelLabel: 'Las 78 cartas en círculo alrededor de El Mundo',
   open: 'Abrir el pergamino',
   close: 'Volver a enrollarlo',
+  loading: 'Cargando la página',
   pause: 'Pausar el movimiento',
   play: 'Reanudar el movimiento',
 }
