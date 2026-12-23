@@ -21,7 +21,7 @@ export const es: Strings = {
     items: [
       {
         title: 'Carta del día',
-        description: 'Una carta y una breve reflexión para la jornada. Cada día con Pro, y gratis el día 1 de cada mes.',
+        description: 'Una carta y una breve reflexión para la jornada. Cada día con Pro, y gratis los domingos.',
         icon: '✨',
       },
       {
