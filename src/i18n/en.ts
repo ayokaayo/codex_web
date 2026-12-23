@@ -20,7 +20,7 @@ export const en = {
     items: [
       {
         title: 'Card of the Day',
-        description: 'A single card and a short reflection for the day ahead. Every day with Pro, and on the 1st of the month for free.',
+        description: 'A single card and a short reflection for the day ahead. Every day with Pro, and free on Sundays.',
         icon: '✨',
       },
       {
