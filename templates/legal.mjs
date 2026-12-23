@@ -6,7 +6,7 @@ const joinEnd = (html) =>
     /[<>]/.test(a + b) ? all : `${a}\u00a0${b}\u00a0${c}`,
   )
 
-const top = (t, paths) => `<header>
+export const top = (t, paths) => `<header>
   <a href="${t.home}" aria-label="${t.nav.home}"><img src="/a/codex_logo_w.png" alt="Codex Tarot" width="100" height="48"></a>
   <nav aria-label="${t.nav.label}"><a href="${homeLink(t, '#wheel-of-cards')}">${t.nav.cards}</a><a href="${homeLink(t, '#questions')}">${t.nav.questions}</a><a href="${homeLink(t, '#pricing')}">${t.nav.pricing}</a></nav>
   <div class="right">${languageMenu(t, paths)}<a class="btn small" href="${STORE}">${t.nav.getApp}</a></div>

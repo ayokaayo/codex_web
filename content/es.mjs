@@ -101,6 +101,8 @@ export const footer = {
   line: 'Otra noche, otra pregunta.',
   explore: 'Explora',
   samples: 'Lecturas de ejemplo',
+  guides: 'Guías de las cartas',
+  guidesPath: '/es/cartas',
   privacyTitle: 'Tu privacidad',
   privacy: 'Política de privacidad',
   deleteData: 'Eliminar tus datos',

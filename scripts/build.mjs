@@ -6,6 +6,10 @@ import { fileURLToPath } from 'node:url'
 import * as en from '../content/en.mjs'
 import * as es from '../content/es.mjs'
 import { pictures } from '../content/cards.mjs'
+import * as guidesEn from '../content/guides/en.mjs'
+import * as guidesEs from '../content/guides/es.mjs'
+import { guides } from '../content/guides/cards.mjs'
+import { guideListPage, guidePage } from '../templates/guides.mjs'
 import { homePage } from '../templates/home.mjs'
 import { legalPage, notFoundPage } from '../templates/legal.mjs'
 import { SITE } from '../templates/shared.mjs'
@@ -29,6 +33,7 @@ function sameShape(a, b, path) {
   }
 }
 sameShape({ ...en }, { ...es }, 'text')
+sameShape({ ...guidesEn }, { ...guidesEs }, 'guides')
 
 // Styles and scripts carry a version in their address, so browsers never keep an old one
 const hash = createHash('sha256')
@@ -58,6 +63,17 @@ for (const name of ['privacy', 'terms', 'delete-account']) {
     const body = await readFile(join(root, 'content/legal', `${name}.${t.lang}.html`), 'utf8')
     await write(fileFor(paths[t.lang]), legalPage(t, name, paths, body, version))
   }
+}
+const guideTexts = { en: guidesEn, es: guidesEs }
+const lists = { en: guidesEn.ui.path, es: guidesEs.ui.path }
+pages.push(lists)
+for (const t of texts)
+  await write(fileFor(lists[t.lang]), guideListPage(t, guideTexts[t.lang], lists, version))
+for (const guide of guides) {
+  const paths = { en: guidesEn.texts[guide.id].path, es: guidesEs.texts[guide.id].path }
+  pages.push(paths)
+  for (const t of texts)
+    await write(fileFor(paths[t.lang]), guidePage(t, guideTexts[t.lang], guide, paths, version))
 }
 await write('404.html', notFoundPage(en, es, version))
 

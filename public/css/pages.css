@@ -238,6 +238,16 @@ footer {
     gap: 30px 20px;
   }
 }
+@media (max-width: 430px) {
+  .cols a {
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 350px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
 p,
 li {
   text-wrap: pretty;
