@@ -1281,6 +1281,8 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     over = true
     measure()
     last = -1
+    // Safari can leave the fog unpainted when its pictures arrive, so it is painted once more when they are here
+    screen.then(() => $$('.fog').forEach((f) => (f.style.backgroundPositionY = '0.5px')))
     await open(quick)
     loader.remove()
     root.classList.remove('wait')
