@@ -1,5 +1,5 @@
 // Pieces shared by every page: the head, the language menu and the footer links.
-export const SITE = 'https://codextarot.com'
+export const SITE = 'https://www.codextarot.com'
 export const STORE = 'https://play.google.com/store/apps/details?id=com.codextarot.app'
 export const EMAIL = 'hi@codextarot.com'
 export const LANGUAGES = [
