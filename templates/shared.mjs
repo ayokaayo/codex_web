@@ -42,6 +42,7 @@ ${LANGUAGES.filter((l) => l.code !== t.lang)
 <meta name="twitter:card" content="summary_large_image">`
     : '<meta name="robots" content="noindex">'
 }
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#070b18">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/brand/icon.png">

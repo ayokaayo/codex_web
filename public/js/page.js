@@ -92,14 +92,22 @@
     (es) =>
       es.forEach((e) => {
         if (e.isIntersecting && !calm) {
-          e.target.src = e.target.dataset.live
-          lives.unobserve(e.target)
+          const i = e.target
+          lives.unobserve(i)
+          fetched(i.dataset.live).then(() => {
+            if (!calm) i.src = i.dataset.live
+          })
         }
       }),
     { rootMargin: '30% 0px' },
   )
-  // the moving figures are heavy: the still ones stand in until the rest of the page has arrived
-  addEventListener('load', () => $$('[data-live]').forEach((i) => lives.observe(i)))
+  // a picture that is downloaded and ready to draw, so that it can never show half finished
+  const fetched = (src, priority = 'auto') => {
+    const i = new Image()
+    i.fetchPriority = priority
+    i.src = src
+    return i.decode().catch(() => {})
+  }
 
   /* ---------- pen and ink: every outline is drawn to size, so it is sharp on any screen ---------- */
   const wave = (seed, n) => {
@@ -1139,7 +1147,6 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
   draw()
   size()
   requestAnimationFrame(tick)
-  requestAnimationFrame(() => heroMan.classList.add('up'))
   document.fonts.ready.then(() => {
     tidy()
     measure()
@@ -1185,4 +1192,130 @@ ${d.cards.map((c, i) => `<div class="bits" data-c="${i}" aria-hidden="true">${bi
     $('#still').setAttribute('aria-pressed', 'true')
     root.classList.add('quiet')
   }
+
+  /* ---------- the lantern in the dark, while the page arrives ---------- */
+  const loader = $('#loader'),
+    SOON = 4500, // milliseconds since the visit began: after this, the first screen is enough
+    LATEST = 7500 // after this, open with whatever has come
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+  const pictures = (within) => {
+    const found = new Set()
+    for (const e of within.flatMap((w) => [w, ...$$('*', w)])) {
+      if (e.tagName === 'IMG') found.add(e.src)
+      else if (e.poster) found.add(e.poster)
+      else for (const m of getComputedStyle(e).backgroundImage.matchAll(/url\("?([^")]+)/g)) found.add(m[1])
+    }
+    return [...found]
+  }
+  async function arrive() {
+    const began = performance.now()
+    let have = 0,
+      all = 1,
+      shown = 0,
+      over = false
+    const count = (p) => p.then(() => have++)
+    const byDay = pictures([sun, ...shafts]), // not seen before the last card
+      first = pictures([$('.stage'), $('.hero'), grain]).filter((s) => !byDay.includes(s)),
+      rest = [...byDay, ...pictures([$('main')])].filter((s) => !first.includes(s))
+    all = first.length + rest.length + 1
+    const screen = Promise.all([
+        count(document.fonts.ready),
+        ...first.map((s) => count(fetched(s, 'high'))),
+      ]),
+      whole = Promise.all([screen, ...rest.map((s) => count(fetched(s, 'low')))])
+    const rays = $$('.hours path', loader),
+      lit = $('.lit', loader),
+      halo = $('.halo', loader)
+    const glow = () => {
+      if (over) return
+      shown += (have / all - shown) * 0.16
+      rays.forEach((r, i) => r.classList.toggle('on', i < Math.round(shown * 22)))
+      lit.style.opacity = 0.12 + shown * 0.88
+      halo.style.opacity = 0.15 + shown * 0.75
+      halo.style.transform = `translate(50vw,50svh) scale(${(0.25 + shown * 0.6).toFixed(3)})`
+      loader.setAttribute('aria-valuenow', Math.round(shown * 100))
+      requestAnimationFrame(glow)
+    }
+    glow()
+    const hold = (e) => e.preventDefault() // the page underneath stays where it is
+    for (const k of ['wheel', 'touchmove']) loader.addEventListener(k, hold, { passive: false })
+    await Promise.race([whole, pause(SOON - began).then(() => screen), pause(LATEST - began)])
+    have = all // the lantern is at its brightest when it leaves
+    // what is still on its way comes in softly, not all at once
+    $$('main img, .stage img').forEach((i) => {
+      if (i.complete || i.loading === 'lazy') return
+      i.classList.add('late')
+      for (const k of ['load', 'error']) i.addEventListener(k, () => i.classList.add('came'), { once: true })
+    })
+    const quick = performance.now() - began < 700 // everything was here already
+    if (!quick) await pause(Math.max(350, 1100 - (performance.now() - began))) // the last rays light up
+    over = true
+    measure()
+    last = -1
+    await open(quick)
+    loader.remove()
+    root.classList.remove('wait')
+    $$('[data-live]').forEach((i) => lives.observe(i)) // the moving figures are heavy: still ones stand in until now
+    whole.then(ahead)
+  }
+  function open(quick) {
+    const up = () => heroMan.classList.add('up')
+    if (quick || calm) {
+      up()
+      if (quick) $('.loader-in', loader).remove() // nobody needs the lantern this time
+      return loader.animate({ opacity: [1, 0] }, { duration: quick ? 350 : 700, fill: 'forwards' }).finished
+    }
+    // the lantern goes to the Hermit's hand, and the light opens from there
+    const lamp = $('.lamp', loader),
+      halo = $('.halo', loader),
+      hours = $('.hours', loader),
+      a = lamp.getBoundingClientRect(),
+      man = $('.body', heroMan).getBoundingClientRect(),
+      k = man.width / 560 / 3,
+      [bx, by, bw] = window.PAGE.lantern,
+      home = scrollY < vh * 0.3
+    const b = home ? { x: man.left + bx * k, y: man.top + by * k, w: bw * k } : { x: a.left, y: a.top, w: a.width }
+    const edge = Math.max(vw, vh) * 0.24,
+      wide = Math.hypot(vw, vh) + edge,
+      TRIP = home ? 900 : 0,
+      OPEN = 1350,
+      from = home ? 640 : 0
+    hours.animate({ opacity: [1, 0] }, { duration: 500, fill: 'forwards' })
+    loader.classList.add('opens')
+    loader.style.setProperty('--r', -edge + 'px')
+    return new Promise((done) => {
+      let start
+      const step = (t) => {
+        start ??= t
+        const at = t - start,
+          m = TRIP ? ramp(at, 0, TRIP) : 1,
+          o = clamp((at - from) / OPEN),
+          w = mix(a.width, b.w, m),
+          x = mix(a.left, b.x, m),
+          yy = mix(a.top, b.y, m) - Math.sin(m * Math.PI) * vh * 0.03,
+          cx = x + w * 0.5,
+          cy = yy + w * 1.35
+        lamp.style.transform = `translate(${x.toFixed(1)}px,${yy.toFixed(1)}px) scale(${(w / a.width).toFixed(4)})`
+        halo.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) scale(0.85)`
+        loader.style.setProperty('--x', cx.toFixed(1) + 'px')
+        loader.style.setProperty('--y', cy.toFixed(1) + 'px')
+        loader.style.setProperty('--r', (-edge + wide * o * o * (1.6 - 0.6 * o)).toFixed(1) + 'px')
+        if (o > 0.25) up()
+        if (o < 1) requestAnimationFrame(step)
+        else done()
+      }
+      requestAnimationFrame(step)
+    })
+  }
+  // then, quietly, everything further down and the other questions, so nothing is missing later either
+  async function ahead() {
+    if (navigator.connection?.saveData) return
+    const cards = READINGS.flatMap((r) => r.cards).flatMap((c) => [
+      `/a/${c.src}.webp`,
+      ...c.notes.map((_, j) => `/a/eye_${c.src}_${j}.webp`),
+    ])
+    const later = ['/a/majors.webp', '/a/minors.webp', ...cards, ...pictures([$('footer')])]
+    for (const s of new Set(later)) await fetched(s, 'low')
+  }
+  arrive()
 }

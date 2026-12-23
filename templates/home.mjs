@@ -1,3 +1,4 @@
+import { LANTERN, loader, loaderHead } from './loader.mjs'
 import { STORE, SITE, analytics, esc, footerInner, head, languageMenu } from './shared.mjs'
 
 const paths = { en: '/', es: '/es' }
@@ -65,13 +66,15 @@ export function homePage(t, pictures, version) {
   }))
   const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c')
   const extra = `<link rel="preload" as="image" href="/a/hermit_night_still.webp" fetchpriority="high">
-<script type="application/ld+json">${json(structured(t))}</script>`
+<script type="application/ld+json">${json(structured(t))}</script>
+${loaderHead}`
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
 ${head({ t, title: t.meta.title, description: t.meta.description, paths, css: 'home.css', version, extra })}
 </head>
 <body>
+${loader(t.ui.loading)}
 <div class="stage" aria-hidden="true">
   <i class="sky s1"></i><i class="sky s2"></i><i class="sky s3"></i><i class="sky s4"></i><i class="sky s5"></i>
   <svg class="wheel" viewBox="-500 -500 1000 1000" id="wheel"></svg>
@@ -138,7 +141,7 @@ ${head({ t, title: t.meta.title, description: t.meta.description, paths, css: 'h
 </footer>
 <button type="button" id="still" aria-pressed="false" aria-label="${t.ui.pause}"></button>
 <div class="grain" aria-hidden="true"></div>
-<script>window.PAGE=${json({ readings, ui: t.ui })}</script>
+<script>window.PAGE=${json({ readings, ui: t.ui, lantern: LANTERN })}</script>
 <script src="/js/page.js?v=${version}"></script>
 ${analytics}
 </body>

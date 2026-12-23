@@ -49,6 +49,7 @@ export const ui = {
   wheelLabel: 'All 78 cards in a circle around The World',
   open: 'Open the scroll',
   close: 'Roll it back up',
+  loading: 'Loading the page',
   pause: 'Pause motion',
   play: 'Play motion',
 }

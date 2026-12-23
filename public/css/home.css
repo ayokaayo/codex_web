@@ -2133,3 +2133,12 @@ footer {
 .ring.far .c b {
   background-image: none !important;
 }
+
+/* a picture that comes after the page has opened */
+.late {
+  opacity: 0;
+}
+.late.came {
+  opacity: 1;
+  transition: opacity 0.8s;
+}
