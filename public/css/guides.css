@@ -464,7 +464,7 @@
   background-image: url(/a/h1_d.webp);
 }
 .sunrise .rear {
-  bottom: 6%;
+  bottom: 0;
   height: 44%;
   min-height: 170px;
   background-image: url(/a/h2_d.webp);
@@ -474,6 +474,19 @@
   height: 34%;
   min-height: 120px;
   background-image: url(/a/h3_d.webp);
+}
+@media (min-width: 1500px) {
+  .sunrise {
+    height: 40vw;
+    max-height: 1040px;
+  }
+  .sun {
+    top: 3%;
+    width: min(62vw, 1600px);
+  }
+  .sunrise .far {
+    bottom: 8%;
+  }
 }
 
 /* the other guides, back in the night */
